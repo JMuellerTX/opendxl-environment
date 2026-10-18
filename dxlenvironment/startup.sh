@@ -4,7 +4,7 @@ DOCKER_HOSTNAME=dockerhost
 DOCKER_HOSTIP=$(ip route | sed -n 's/.*default via \([^ ]*\).*/\1/p')
 
 # Add entry for docker host to the /etc/hosts file
-if [ -n $DOCKER_HOSTIP ]; then
+if [ -n "$DOCKER_HOSTIP" ]; then
     echo "Using docker host IP address ${DOCKER_HOSTIP}"
     if ! grep -q $DOCKER_HOSTNAME /etc/hosts 2>/dev/null; then
         echo -e "\n${DOCKER_HOSTIP} ${DOCKER_HOSTNAME}" >> /etc/hosts
