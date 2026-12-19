@@ -21,12 +21,19 @@ jobs:
       with:
         submodules: recursive
         
-    - name: Install environment
+    - name: Build and start environment
       run: |
-        docker pull opendxl/opendxl-environment
-        docker run -d -p 127.0.0.1:8000:8000 opendxl/opendxl-environment
+        docker build -t opendxl-environment:ci .
+        docker run -d --name opendxl-env-ci -p 127.0.0.1:8000:8000 opendxl-environment:ci
         docker ps -a
 
     - name: Execute CI
       run: |
-        wget http://localhost:8000
+        for i in $(seq 1 30); do
+          if wget -q -O /dev/null http://127.0.0.1:8000; then
+            exit 0
+          fi
+          sleep 1
+        done
+        docker logs opendxl-env-ci
+        exit 1
